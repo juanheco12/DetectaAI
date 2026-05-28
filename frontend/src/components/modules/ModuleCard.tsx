@@ -4,7 +4,7 @@ import { Shield, Activity, HardHat, Map, EyeOff, Brain, CheckCircle, XCircle, Cp
 import { cn } from "@/lib/utils";
 import type { AIModule, TenantModule } from "@/types";
 
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   human: Activity,
   shield: Shield,
   "hard-hat": HardHat,
