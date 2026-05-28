@@ -1,0 +1,20 @@
+version: "3.9"
+
+# GPU-enabled override for production AI workloads
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.gpu.yml up
+
+services:
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      GPU_ENABLED: "true"
+      CUDA_VISIBLE_DEVICES: "0"
